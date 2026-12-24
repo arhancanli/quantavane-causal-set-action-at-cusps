@@ -1,0 +1,36 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh stops with an error if the program fails (pipefail) or if no line
+# of its whole output begins with the RESULT text that is given as first argument.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy
+        run: python3 -m pip install numpy==2.5.4
+      - name: Exact numbers, rational arithmetic
+        run: |
+          ./run_and_check.sh "RESULT exact all identities hold" python3 exact.py
+      - name: Exact numbers, control with a changed coefficient
+        run: |
+          ./run_and_check.sh "RESULT exact control: the changed identities fail, as they must" python3 exact.py wrong
+      - name: Joint with a corner in flat space, floating point
+        run: |
+          ./run_and_check.sh "RESULT corner the mean action approaches the area of the joint, also with a corner" python3 corner.py
+      - name: Joint with a corner, control with a changed layer coefficient
+        run: |
+          ./run_and_check.sh "RESULT corner control: the values run away, as they must" python3 corner.py wrong

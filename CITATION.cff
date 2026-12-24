@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these results or the programs, please cite them as below."
+title: "The mean causal set action of regions whose light cones have cusps"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+abstract: "The mean four-dimensional causal set action of small causal intervals around a null geodesic segment whose two ends are conjugate along it (simple cusp) is -rho^(3/14) times an explicit number plus the conjectured limit, for almost all positions of the end points of the interval, in every globally hyperbolic spacetime with such a segment. The number is positive if both conjugate points are inside the interval. Exponent and sign were found before for one explicit slab (github.com/q5m-ai/causal-sets, pull request 164). Joints with corners in general metrics; the flat and conformally flat cases were treated before in the same repository and by Z. He (DOI 10.5281/zenodo.25036622, record removed from Zenodo). The sign of one constant is computer-assisted. Mean only."
+date-released: 2026-12-24
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-causal-set-action-at-cusps"
+preferred-citation:
+  type: article
+  title: "The mean causal set action of regions whose light cones have cusps"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-causal-set-action-at-cusps"

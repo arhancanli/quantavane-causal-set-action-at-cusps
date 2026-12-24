@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}\newtheorem{proposition}{Proposition}\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\,d}\newcommand{\eps}{\varepsilon}\newcommand{\la}{\lambda}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\area}{\operatorname{area}}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}\newcommand{\cA}{\mathcal A}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}\newcommand{\cL}{\mathcal L}\newcommand{\lp}{\ell_p}
+\newcommand{\hC}{\textup{(C)}}\newcommand{\hT}{\textup{(T)}}\newcommand{\hJ}{\textup{(J)}}
+\emergencystretch=2em
+\title{The mean causal set action of regions\\whose light cones have cusps}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The mean of the four-dimensional causal set action over sprinklings of density $\rho$ was conjectured to tend to the Einstein--Hilbert term plus the area of the joint. That it can diverge like $-\rho^{3/14}$ because of null conjugate points was found in October 2026 in the public repository q5m-ai/causal-sets, for one explicit slab. We study causal intervals in general spacetimes. Let $y_0,x_0$ be joined by a null geodesic that is the only causal curve between them, and let them be conjugate along it with a singularity of type $A_3$. For almost all $p$ near $y_0$ and $q$ near $x_0$ with $p\ll q$ the mean action of $J^+(p)\cap J^-(q)$ is $-\rho^{3/14}$ times an explicit number $\ge0$, plus the conjectured limit, plus $O(\rho^{-1/21})$. The number is positive if $p\ll y_0$ and $x_0\ll q$. This occurs also in intervals with vanishing Ricci tensor. For the kernel with five layers the conjectured limit holds in these intervals, but no operator with five layers is stable in flat space (Umemoto). The light cones of $p$ and $q$ can have crossings and cusps at the joint. So we also treat joints with corners, in general metrics; in flat space and for metrics conformal to it such joints were treated before in the same repository, and for flat intervals in a record of He that has since been removed from Zenodo. The proofs are by hand and not refereed. The sign of one constant is computer-assisted. Only the mean is studied, not the fluctuations.
+\end{abstract}
+
+\section{The question, what was known, and the results}\label{intro}
+In causal set theory \cite{BLMS} spacetime is replaced by a locally finite partial order. A causal set that looks like a spacetime $(N,g)$ is made by sprinkling, a Poisson process of density $\rho$. Benincasa and Dowker \cite{BD} gave causal sets an action. We ask for the limit $\rho\to\infty$ of its mean over sprinklings into a four-dimensional region in which light rays have been focused.
+
+Let $V(y,x)$ be the volume of $J^+(y)\cap J^-(x)$. A \emph{kernel} is a function $f\in C^1(0,\infty)$ with $|f(s)|+s|f'(s)|\le C(1+s)^{-5}$ together with real numbers $c_0,c_1$. The mean action of a compact causally convex region $K$ is
+\begin{equation}\label{S}
+\cA_\rho(K):=\frac{\lp^2}\hbar\langle S^f_\rho(K)\rangle=-\Bigl[c_0\rho^{1/2}\vol(K)+c_1\rho^{3/2}\iint_{y<x\text{ in }K}f(\rho V(y,x))\dd\vol(y)\dd\vol(x)\Bigr],
+\end{equation}
+with $\lp^2=8\pi G\hbar$. The kernel is \emph{admissible} \cite[Definition 1]{C3} if the operator $c_0\rho^{1/2}\phi(x)+c_1\rho^{3/2}\int_{J^-(x)}\phi f(\rho V(\cdot,x))$ tends to $\Box\phi(x)$ in Minkowski space. With $M(z)=\int_0^\infty s^{z-1}f(s)\dd s$ this means $M(\frac12)=M(1)=M(\frac32)=0$ and a normalisation \cite[Lemma 8]{C3}; the family of these operators is due to Aslanbeigi, Saravani and Sorkin \cite{ASS}. The four layers of \cite{BD} have $f_4=(1-9s+8s^2-\frac43s^3)e^{-s}$, $c_1=-c_0=\frac4{\sqrt6}$ and $c_1M(\frac97)=\frac4{\sqrt6}\Gamma(\frac97)\frac{22}{343}=0.094$. The five layers
+\begin{equation}\label{five}
+f_5=\bigl(1-\tfrac{151}9s+\tfrac{247}9s^2-\tfrac{32}3s^3+\tfrac{28}{27}s^4\bigr)e^{-s},\qquad c_1=-\tfrac{24}{\sqrt6},\quad c_0=\tfrac{16}{3\sqrt6}
+\end{equation}
+have in addition $M(\frac97)=0$ \cite{C1,C3}. The signature is $(-+++)$.
+
+\subsection*{What was known}
+\emph{The conjecture.} For a region with joint $\Sigma$, the intersection of its past and its future boundary, the limit
+\begin{equation}\label{conj}
+\cA_\rho(K)\to\int_K\frac R2\dd\vol+\int_\Sigma\coth\theta\dd A
+\end{equation}
+was conjectured by Benincasa \cite{Bth} for normal neighbourhoods, by Dowker \cite[Conjecture 1]{D} and by Dowker, Liu and Lloyd-Jones \cite[Conjecture $1'$]{DLL} for globally hyperbolic spacetimes of finite volume. Here $\theta$ is the Lorentzian angle of the two boundaries, and $\coth\theta=1$ if one of them is null. For known cases see \cite{BDJS,DLL,MW,K,C2}.
+
+\emph{Divergence because of conjugate points.} This was found in the public repository \cite{K}, pull request 164 (opened on 11 October, merged on 13 October 2026). For one explicit slab with $R=0$ between two spacelike hypersurfaces, with empty joint and with four layers, the note \texttt{curved4-complete-action-obstruction.md} derives $\cA_\rho=-D\rho^{3/14}+O(\rho^{1/6})$ with $D>0$. \textbf{The exponent and the sign are due to \cite{K}.} The note also gives $D$: it is $\frac97c_1M(\frac97)$ times an integral over the family of conjugate pairs, with the normal form $u^4+Au^2+Bu$ and the power $-\frac97$ of a volume coefficient. Our number $\kappa(K)$ below has the same form. We have not compared the values. In \cite{C1} we showed that for certain truncated intervals with vanishing Ricci tensor the mean action is unbounded, without a rate or a sign for a single region.
+
+\emph{Regions with only null boundary.} The same repository (pull request 184, notes of 16 to 18 October) has regions whose whole boundary is null and for which \eqref{conj} fails: in dimension seven one with conjugate points and a growth $\rho^{2/7}$ (\texttt{null-product-focusing-obstruction.md}), and flat ones without conjugate points, where in dimension five a finite term is left over and for $d\ge6$ the action grows (\texttt{null-suspension-matching.md}). These regions are not causal intervals, and we found none in dimension four.
+
+\emph{Joints with corners.} For two light cones above one spacelike face \cite{K} has written proofs of \eqref{conj} in flat space (pull requests 168 and 170, 13 October) and for all metrics $\Omega^2\eta$ (pull request 179, 14 October). The notes \texttt{regular-null-front-limit.md} (16 October), \texttt{null-tangency-matching.md} and \texttt{null-floor-level-matching.md} (17 October) treat, for metrics $\Omega^2\eta$ in every dimension, any past set over a spacelike face whose boundary has finitely many sheets at the face; where the face contains a crease of a union, the area counts twice. The note \texttt{null-complete-gluing.md} (17 October) treats regions bounded by null polyhedra. According to its description, the record of He \cite{He} (10 December 2026) gives, for flat causal intervals of any dimension that are cut along any achronal graph, the limit of the actions of the two parts minus the action of the whole, by a formula with the point at which each ray of the light cone meets the cut. We use the same idea, integration along the rays, in Section~\ref{near}.
+
+We have read the statements of these notes and parts of their arguments. We have not checked the proofs. Of \cite{He} we know only the description in the DataCite metadata; the record was removed from Zenodo on 18 December 2026.
+
+\subsection*{Results}
+$(N,g)$ is always a smooth, time-oriented, globally hyperbolic spacetime of dimension four. We use from \cite{C3} the notion of a \emph{simple cusp} (type $A_3$, \cite[Definition 2]{C3}) and the measure $\mu_x$ \cite[(6)]{C3} on the curve of simple cusps of $\partial J^-(x)$. $J_0$ is the universal number called $J$ in \cite[Section 5]{C1}. It satisfies $0.82\le J_0\le3.88$; this enclosure is computer-assisted. In floating point $J_0=2.366$.
+\begin{theorem}\label{main}
+Let $y_0,x_0\in N$ be joined by a null geodesic $\gamma$ which is, up to its parameter, the only causal curve from $y_0$ to $x_0$. Suppose that $x_0$ is conjugate to $y_0$ along $\gamma$ and that the singularity is of type $A_3$. Let $f$ be admissible. There are neighbourhoods $O_1$ of $y_0$ and $O_2$ of $x_0$ and a null set
+\[Z\subset\Omega:=\{(p,q)\in O_1\times O_2:\ p\ll q\},\]
+closed in $\Omega$ and independent of $f$, such that the following holds for all $(p,q)\in\Omega\setminus Z$. Put $K=J^+(p)\cap J^-(q)$ and $\Sigma=\partial J^+(p)\cap\partial J^-(q)$. For $x\in K$ let $C_x$ be the curve of simple cusps on $\partial J^-(x)$ near $y_0$, and let
+\begin{equation}\label{kappa}
+\kappa(K)=\int_K\mu_x(C_x\cap K)\dd\vol(x)\in[0,\infty).
+\end{equation}
+Then $\Sigma$ is, outside a closed set of area zero, a smooth spacelike surface of finite area, and for $\rho\to\infty$
+\begin{equation}\label{law}
+\cA_\rho(K)=-\rho^{3/14}\,\frac{J_0}7\,c_1M(\tfrac97)\,\kappa(K)+\int_K\frac R2\dd\vol+\area(\Sigma)+O(\rho^{-1/21}).
+\end{equation}
+If $p\ll y_0$ and $x_0\ll q$, then $\kappa(K)>0$. For fixed $(p,q)\in\Omega\setminus Z$ formula \eqref{law}, with all quantities taken for the metric in question, also holds for all metrics in a neighbourhood of $g$ in the fine $C^\infty$ topology; the neighbourhood depends on $(p,q)$.
+\end{theorem}
+For four layers $\frac{J_0}7c_1M(\frac97)$ is $0.032$ in floating point. The number $\kappa(K)$ has the dimension $\mathrm{length}^{20/7}$, so $\rho^{3/14}\kappa(K)$ is an area.
+\begin{corollary}\label{ker}
+Let $(p,q)\in\Omega\setminus Z$ and $\kappa(K)>0$.
+\begin{itemize}\itemsep0pt
+\item[(a)] If $c_1M(\frac97)>0$, then $\cA_\rho(K)\to-\infty$ like $-\rho^{3/14}$ (computer-assisted: the sign of $J_0$). This is the case for four layers, and for every admissible kernel whose operator has no solution $e^{\gamma t}$, $\gamma>0$, in flat space, in particular for every stable one.
+\item[(b)] If $M(\frac97)=0$, in particular for the five layers \eqref{five}, then $\cA_\rho(K)\to\int_K\frac R2\dd\vol+\area(\Sigma)$. This does not use the sign of $J_0$.
+\end{itemize}
+\end{corollary}
+Part (b) is not a repair of the action: no operator with five layers is stable in flat space, a theorem of Umemoto \cite{U}, and every admissible kernel with $M(\frac97)=0$ has solutions that grow like $e^{\gamma t}$ \cite[Corollary 3(b)]{C3}. The statement on $c_1M(\frac97)$ in (a) is \cite[Theorem 1]{C3}. For finitely many layers the identity behind it is due to Khedayr \cite{Kh2} in another form; its structure was stated before by Umemoto \cite{U3} and, for special kernels, by Kaneko \cite{Ka}. That one more condition on the layers can remove a divergent term is not our idea either: see \cite{Ma}, for a logarithm in flat space.
+\begin{corollary}[computer-assisted: the sign of $J_0$]\label{vac}
+In the spacetime of \cite{C1} there is an open set of pairs $(p,q)$, $p\ll q$, such that $J^+(p)\cap J^-(q)$ lies in a region with vanishing Ricci tensor, and for almost all of them the mean action with four layers tends to $-\infty$ like $-\rho^{3/14}$.
+\end{corollary}
+So \eqref{conj} fails also for whole causal intervals with vanishing Ricci tensor. In convex normal neighbourhoods it holds for causal intervals \cite[Corollary 4]{C2}.
+
+Theorems~\ref{gen} and~\ref{joints} in Section~\ref{regions} are the versions for general regions; Theorem~\ref{joints} concerns joints with corners when there are no conjugate pairs.
+
+\emph{What is added to the earlier work}, as far as our search goes (Section~\ref{search}): general metrics instead of one spacetime; whole causal intervals in dimension four; the coefficient $\kappa(K)$ for general regions, with a bound for the error, and the kernels without divergence; joints with corners in general metrics, also where two light cones have crossings or cusps; and the uniformity in $x$ of the law for the operator (Proposition~\ref{unif}).
+
+\subsection*{Why moving the points does not help}
+For fixed $x$ the cusps $y$ on $\partial J^-(x)$ form a curve, so they have codimension three. In the action one also integrates over $x$, and one could hope that this smooths the singularity. It does not: if $x$ moves, the cusp moves along, and the pairs $(y,x)$ in $N\times N$ with a cusp also have codimension three (Lemma~\ref{both}). Near such a pair there are functions $\tau,a,b$ of the weights $4,2,3$, and $V$ has the weight $7$. So the pairs with $0<V<v$ have a volume with a term $v^{9/7}$, which contributes $\rho^{3/2-9/7}=\rho^{3/14}$. The boundary needs more care. The cone $\partial J^+(p)$ can have crossings and cusps near $q$, and they can meet the joint, so that the regularity of the joint assumed in \cite{C2} cannot be expected. We describe the boundary near each point by the same functions $\tau,a,b,U$ as the pairs, and use only that these functions are independent.
+
+\subsection*{What this does not say}
+\begin{itemize}\itemsep0pt
+\item Only the mean over sprinklings is treated, only $d=4$. Nothing is said about fluctuations (for bounds on the variance of the smeared action see \cite{Ya}), about a single causal set or about dynamics. At finite density nothing is infinite.
+\item The enclosure of $J_0$ is computer-assisted \cite{C1}. Without it Theorem~\ref{main} holds with an unknown constant $J_0$, and Corollary~\ref{ker}(b) is not affected.
+\item The theorem is for almost all $(p,q)$. In symmetric positions the independence that we use can fail, for example for $q$ straight above $p$ in the flat cylinder $\R\times S^1\times\R^2$ (Remark~\ref{sym}).
+\item Butterfly points (type $A_5$) do not occur in Theorem~\ref{main} because $p$ and $q$ are close to $y_0$ and $x_0$, and Theorem~\ref{gen} excludes them by hypothesis. In large regions they occur and are stable. So we do not say ``for generic metrics'' (Remark~\ref{butterfly}).
+\item That $\gamma$ is the only causal curve from $y_0$ to $x_0$ is a hypothesis. Truncated intervals, as in \cite{C1}, are not covered.
+\item The proofs are by hand, not refereed and not formalized. No program here tests \eqref{law} in a curved region.
+\end{itemize}
+
+\section{Regions in general position}\label{regions}
+Let $P$ be a point $p$ or a smooth spacelike Cauchy hypersurface, $Q$ a point $q$ or a smooth spacelike Cauchy hypersurface, and let $K=J^+(P)\cap J^-(Q)$ be compact, with $p\in I^-(Q)$ if $P=p$, and $q\in I^+(P)$ if $Q=q$. The joint is $\Sigma=\partial J^+(P)\cap\partial J^-(Q)$. Let
+\[E=\{(y,x)\in N\times N:\ y\le x,\ y\ne x,\ \text{not }y\ll x\}.\]
+Every causal curve from $y$ to $x$ is then a null geodesic. We call $(y,x)\in E$ \emph{regular} if $x$ is not conjugate to $y$ along any null geodesic from $y$ to $x$, and a \emph{cusp pair} if this happens along exactly one of them, $\gamma$, and the singularity is of type $A_3$ there.
+
+\emph{Lists.} Let $(y_1,x_1)$ be regular or a cusp pair. The null geodesics from $y_1$ to $x_1$ are isolated, also $\gamma$, hence finite in number. The \emph{list} $\ell(y,x)$ consists of smooth functions of $(y,x)$ near $(y_1,x_1)$ that vanish there:
+\begin{itemize}\itemsep0pt
+\item for each non-conjugate geodesic $\gamma_i$ the function $U_i$ of \cite[Lemma 2]{C2}. The set of points on causal curves from $y$ to $x$ in a thin tube around $\gamma_i$ has the volume $U_i^2$ if $U_i\ge0$ and is empty if $U_i<0$;
+\item for the conjugate geodesic $\gamma$ the three functions $w=(\tau,a,b)$ of Lemma~\ref{both} below.
+\end{itemize}
+Put $t=\tau-\min_\theta(\theta^4+a\theta^2+b\theta)$. Near $(y_1,x_1)$
+\begin{equation}\label{rel}
+y\le x\quad\text{if and only if some }U_i\ge0\text{ or }t\ge0 .
+\end{equation}
+For $z\in\partial J^+(P)$, $z\ne p$, let $\ell_P(z')$, $z'$ near $z$, be the list $\ell(p,z')$ if $P=p$, and the list of one function $T$ with $P=\{T=0\}$, $T$ increasing to the future, if $P$ is a hypersurface. For $z\in\partial J^-(Q)$, $z\ne q$, define $\ell_Q$ in the same way with time reversed.
+
+\emph{Hypotheses.}
+\begin{itemize}\itemsep1pt
+\item[\hC] Every pair in $E\cap(K\times K)$ is regular or a cusp pair.
+\item[\hT] For $(y,x)\in E\cap(K\times K)$ let $\cL$ consist of $\ell(y,x)$, of $\ell_P(y)$ if $y\in\partial J^+(P)$, $y\ne p$, and of $\ell_Q(x)$ if $x\in\partial J^-(Q)$, $x\ne q$. Differentials are taken on $T_yN\oplus T_xN$, but only on $T_xN$ if $y=p$ and only on $T_yN$ if $x=q$. If a triple $w$ occurs in $\cL$, the differentials of all functions in $\cL$ are linearly independent. If not, any three (or fewer) of them are.
+\item[\hJ] At every $z\in\Sigma$ the differentials of all functions in $\ell_P(z)$ and $\ell_Q(z)$ together are linearly independent on $T_zN$.
+\end{itemize}
+$K$ is \emph{in general position} if \hC, \hT, \hJ\ hold, and \emph{in strict general position} if in \hT\ all lists $\cL$ are independent.
+
+\emph{The measure.} By Lemma~\ref{both} the cusp pairs near a cusp pair form the set $\cC=\{w=0\}\cap E$. Complete $w$ by functions $m=(m_1,\dots,m_5)$ to coordinates of $N\times N$, let $d\vol\dd\vol=\cD\dd w\dd m$, and let $k(y,x)>0$ be the factor of \cite[Lemma 10]{C3}: the volume belonging to $\gamma$ is $kG(\tau,a,b)$ up to terms of higher weight, $G=\int(\tau-\theta^4-a\theta^2-b\theta)_+^{3/2}d\theta$. Put
+\begin{equation}\label{mu}
+d\mu=k^{-9/7}\cD\dd m\ \text{ on }\cC,\qquad \kappa(K)=\mu\bigl(\cC\cap(K\times K)\bigr).
+\end{equation}
+With $m=(x,m_1)$ Fubini's theorem and \cite[(26)]{C3} give $\int\psi\dd\mu=\int d\vol(x)\int_{C_x}\psi\dd\mu_x$ for all $\psi$. So $\mu$ does not depend on the choices, and \eqref{mu} is \eqref{kappa}. Under \hC\ the set of cusp pairs in $K\times K$ is compact, because pairs close to the diagonal are regular. So $\kappa(K)<\infty$.
+
+\begin{theorem}\label{gen}
+Let $K$ be in general position and $f$ admissible. Then
+\begin{equation}\label{genlaw}
+\cA_\rho(K)=-\rho^{3/14}\,\frac{J_0}7\,c_1M(\tfrac97)\,\kappa(K)+\int_K\frac R2\dd\vol+\int_\Sigma\coth\theta\dd A+o(1),
+\end{equation}
+where $\Sigma$ is, outside a closed set of area zero, a smooth spacelike surface of finite area. In strict general position the error is $O(\rho^{-1/21})$.
+\end{theorem}
+\begin{theorem}[joints with corners]\label{joints}
+Suppose that all pairs in $E\cap(K\times K)$ are regular, that \hJ\ holds, and, if $P=p$ and $Q=q$, that no null geodesic joins $p$ to $q$. Then \eqref{conj} holds for every admissible $f$. In strict general position the error is $O(\rho^{-1/4})$.
+\end{theorem}
+In \cite[Theorem 2]{C2} every point of $\Sigma$ had to lie on only one null geodesic from $p$ and to $q$. For cases that were known before see Section~\ref{intro}.
+
+\emph{Example.} Let $N=\R\times S^1\times\R^2$ be flat, with a circle of length $l$, $P=\{t=0\}$, and let $q$ have the height $h>l/2$. The points of $\Sigma$ on the side of the circle opposite to $q$ lie on two null geodesics to $q$, and $\Sigma$ has a corner there. In the coordinates (time, circle, radius in $\R^2$) the three differentials are multiples of $(1,0,0)$ and $(1,\pm\alpha,\beta)$, with $\alpha=l/2h$ and $\beta=(1-\alpha^2)^{1/2}>0$. They are independent. So the mean action tends to the area of $\Sigma$.
+
+\section{The unfolding from both ends}\label{unfold}
+Let $(y_1,x_1)$ be a cusp pair and $\gamma$ the geodesic along which it is conjugate. Let $H$ be a hypersurface that crosses $\gamma$ between its ends, with coordinates $(\xi,h)$, $\xi\in\R^2$, $\partial_h$ future directed and causal. For $(y,x)$ near $(y_1,x_1)$ the sheets near $\gamma$ of $\partial J^-(x)$ and $\partial J^+(y)$ meet $H$ in smooth graphs $h=h_x(\xi)$ and $h=h_y(\xi)$. Put $D(\xi;y,x)=h_x(\xi)-h_y(\xi)$. There is a causal curve from $y$ to $x$ in the tube of $\gamma$ if and only if $\sup_\xi D\ge0$.
+\begin{lemma}\label{both}
+(a) Near $(0;y_1,x_1)$ we have $D=u\,(\tau-\theta^4-a\theta^2-b\theta-\eta^2)$ with $u>0$, where $(\theta,\eta)$ are coordinates of $\xi$ that depend smoothly on $(y,x)$, and $w=(\tau,a,b)$ are smooth functions of $(y,x)$ that do not depend on $H$. (b) The differentials of $\tau,a,b$ with respect to $y$ are linearly independent at $(y_1,x_1)$, and so are those with respect to $x$. (c) A pair of $E$ near $(y_1,x_1)$ is conjugate along a geodesic near $\gamma$ if and only if $w=0$, and then it is of type $A_3$. The set $\{w=0\}$ is a smooth submanifold of dimension five, and its projections to both factors of $N\times N$ are submersions.
+\end{lemma}
+\begin{proof}
+(a) $D$ is smooth in all variables. The splitting lemma, the preparation theorem and the transport of $D$ along $\gamma$ are used in \cite[Lemma 9]{C3} with the parameter $y$; they hold with the parameter $(y,x)$. (b) For $y$ this is \cite[Lemma 9]{C3}. For $x$ consider $d_xD(\xi;y_1,x_1)=d_xh_x(\xi)$. The zero set of $x'\mapsto h_{x'}(\xi)-h_{x_1}(\xi)$ is the future light cone of the point $(\xi,h_{x_1}(\xi))$. So for every $\xi$ near $0$ the covector $d_xh_x(\xi)$ at $x_1$ is null and not zero, a multiple of the covector of the null geodesic from this point to $x_1$. Its direction depends on $\xi$ with injective differential, because $x_1$ has no conjugate point on $H$. On the curve $\eta=0$ we have
+\[u^{-1}d_xD=d_x\tau-\theta\dd_xb-\theta^2d_xa+O(\theta^3)=:n_0+\theta n_1+\theta^2n_2+O(\theta^3).\]
+This is null for all $\theta$, so $\ip{n_0}{n_0}=\ip{n_0}{n_1}=0$ and $\ip{n_1}{n_1}+2\ip{n_0}{n_2}=0$. Since the direction moves, $n_1$ is not a multiple of $n_0$, hence spacelike, and $\ip{n_0}{n_2}\ne0$. A relation $An_0+Bn_1+Cn_2=0$ multiplied by $n_0$ gives $C=0$, and then $A=B=0$. (c) Let $(y,x)\in E$ be conjugate along a geodesic near $\gamma$. Then $D\le0$, and $D$ has a zero with degenerate Hessian. So $\eta=0$, and the polynomial $\theta^4+a\theta^2+b\theta-\tau$ has a global minimum with the value $0$ and vanishing second derivative there. At a minimum the third derivative $24\theta$ then vanishes as well. So $\theta=0$ and $a=b=\tau=0$. Conversely $w=0$ gives $D=-u(\theta^4+\eta^2)$. The rest follows from (b).
+\end{proof}
+
+\emph{The volume with parameters.} Let $V_\gamma(y,x)$ be the volume of the set of points on causal curves from $y$ to $x$ in the tube of $\gamma$. Lemmas 10 to 12 of \cite{C3} are formulated for fixed $x$ and coordinates $(w,m)$ of $y$. Their proofs use the normal form of $D$ and its transport, frames at $y$ and at $x$, the exponential map and the smooth sheets of the light cones. All these objects are smooth in $(y,x)$, and the estimates are made at fixed $m$, with constants that depend on finitely many derivatives. So they hold for $(y,x)$ near $(y_1,x_1)$, with $m\in\R^5$ as in \eqref{mu}, and also at fixed $x$ or at fixed $y$, uniformly, by Lemma~\ref{both}(b). The parity argument in \cite[Lemma 12]{C3} is an identity for each value of the parameters: the coefficients with the index $1$ there vanish identically in $m$, and derivatives in $m$ keep the order $O(\la^2)$. We use two consequences.
+\begin{itemize}\itemsep1pt
+\item[(V1)] $V_\gamma=0$ for $t\le0$, and $V_\gamma\ge c\,t^2$ with $c>0$ for $t\ge0$.
+\item[(V2)] For smooth $\psi$ with small support, uniformly in $m$,
+\[\int\psi\,\cD\,\one\{0<V_\gamma<v\}\dd w=a_1v^{1/2}+a_2v+n\,v^{9/7}+a_3v^{3/2}+O(v^{65/42}),\qquad n(m)=\tfrac{J_0}9\bigl(\psi\cD k^{-9/7}\bigr)(0,m),\]
+with bounded $a_i(m)$, and $a_1,a_2$ are smooth in $m$.
+\end{itemize}
+The smoothness of $a_1$ and $a_2$ is not stated in \cite{C3}. In the proof there $a_j$ is, for $j=1,2$, the integral over $\la\in(0,\la_0)$ of $\la^{8-7j/2}A_j(\la,m)$. The exponents are $\frac92$ and $1$, and the derivatives of $A_j$ with respect to $m$ are bounded uniformly in $\la$ by \cite[Lemma 11]{C3}.
+
+\section{The shell with several sheets and constraints}\label{shell}
+\begin{lemma}\label{vol}
+Near a pair that is regular or a cusp pair $V=V_\gamma+\sum_i(U_i)_+^2-o'$ with $0\le o'\le C\bigl(t_++\sum(U_i)_+\bigr)^4\le C'V^2$, and $o'=0$ if at most one of $t,U_1,U_2,\dots$ is positive. (For regular pairs the terms with $V_\gamma$ and $t$ are absent.)
+\end{lemma}
+\begin{proof}
+By the limit curve theorem all causal curves from $y$ to $x$ stay in one of the tubes. So $V$ is the volume of the union of the sets that belong to the geodesics, and $o'$ comes from their overlaps. For two regular sheets the bound is \cite[Lemma 2]{C2}. Consider $\gamma$ and $\gamma_i$. They do not meet between their ends, since otherwise a broken null geodesic would join $y_1$ to $x_1$ and $y_1\ll x_1$. So the tubes meet only near the ends. Let $z=\exp_yX$ be a point near $y$ in both sets. Then $D(\xi;z,x)\ge0$ for some $\xi$, and $U_i(z,x)\ge0$. The covectors $d_yD(\xi;\cdot)$ and $d_yU_i$ are null, of the same time orientation and not proportional, so their sum is at most $-c|X|$ on vectors $X$ of the closed future cone. Hence $0\le C(t_++(U_i)_+)-c|X|+C|X|^2$ and $|X|\le C(t_++(U_i)_+)$. This is a set of volume $O(|\cdot|^4)$. The other end is the same. The last inequality follows from $V\ge\max(V_\gamma,U_i^2)$ and (V1).
+\end{proof}
+\begin{lemma}\label{N}
+Let $(y_1,x_1)$ be regular or a cusp pair. Suppose that the functions of $\ell(y,x)$ are part of a coordinate system of $N\times N$ near $(y_1,x_1)$, let $r$ denote the other coordinates, and let $B$ be any measurable set in $r$-space. Let $\psi$ be smooth with small support, and let $N(v)$ be the integral of $\psi$ over $\{0<V<v,\ r\in B\}$. For $v\to0$
+\begin{equation}\label{Nexp}
+N(v)=\alpha_1v^{1/2}+\alpha_2v+n_*v^{9/7}+\alpha_3v^{3/2}+O(v^{65/42}),\qquad n_*=\frac{J_0}9\int_{\cC\cap\{r\in B\}}\psi\dd\mu .
+\end{equation}
+For a regular pair $n_*=0$ and the error is $O(v^2)$. The same holds at fixed $y$ in the variable $x$, and at fixed $x$ in the variable $y$, with constants that are uniform in the fixed point, if $\ell$ is part of a coordinate system in the remaining variable; $\mu$ is then the measure on the curve of cusps at the fixed point.
+\end{lemma}
+\begin{proof}
+Divide the domain according to the set $S$ of the indices $i$ with $U_i>0$ and to the sign of $t$. The constraint $r\in B$ involves neither $w$ nor $U$.
+
+(i) \emph{$S=\emptyset$, $t>0$.} Then $V=V_\gamma$. We integrate (V2) over $m=(U,r)$ with $U_i\le0$, $r\in B$. This gives all four powers and the value of $n_*$, because near the pair $\cC=\{w=0,\ U_i\le0\text{ for all }i\}$.
+
+(ii) \emph{$S\ne\emptyset$, and $t\le0$ or the pair is regular.} The set $\{t(w)\le0\}$ does not depend on $(U,r)$. So the integral of $\psi$ over all variables other than $u=(U_i)_{i\in S}$ is a smooth function $\Psi(u)$, and the part is $\int\Psi(u)\one\{|u|^2-o'<v\}\dd u$ over $u_i>0$. If $o'$ is replaced by $0$, the domain changes by a layer of thickness $O(v^2)$ in the variable $|u|^2$, and the integral by $O(v^{|S|/2+1})$; for $|S|=1$ we have $o'=0$. Taylor's formula for $\Psi$ gives a combination of $v^{1/2},v,v^{3/2}$ and $O(v^2)$.
+
+(iii) \emph{$S\ne\emptyset$, $t>0$.} Without $o'$ the part is $\int_{|u|^2<v,\,u_i>0}\hat N(v-|u|^2;u)\dd u$, where $\hat N(\cdot\,;u)$ is the integral of (V2) over the other variables, $\hat N=\hat a_1(u)v^{1/2}+\hat a_2(u)v+O(v^{9/7})$ with smooth $\hat a_1,\hat a_2$. For $|S|=1$ this gives $\frac\pi4\hat a_1(0)v$, a multiple of $v^{3/2}$, and $O(v^2)+O(v^{1/2+9/7})$. For $|S|=2$ it gives a multiple of $v^{3/2}$ and $O(v^2)$, and for $|S|\ge3$ only $O(v^2)$. We have $\frac12+\frac97=\frac{25}{14}>\frac{65}{42}$. By Lemma~\ref{vol} the overlap replaces $v$ by a number between $v$ and $v+C'v^2$, which changes the result by $O(v^{25/14})$.
+
+At a fixed point all steps are the same, with (V2) at the fixed point, and all constants are uniform.
+\end{proof}
+\begin{lemma}\label{lim}
+In the situation of Lemma~\ref{N} the integral of $c_1\rho^{3/2}\psi f(\rho V)$ over $\{y<x,\ r\in B\}$ is $\rho^{3/14}\cdot\frac97c_1M(\frac97)\,n_*+O(\rho^{-1/21})$, and $O(\rho^{-1/2})$ for a regular pair. At a fixed point this holds uniformly.
+\end{lemma}
+\begin{proof}
+The integral is $-c_1\rho^{5/2}\int_0^\infty f'(\rho v)N(v)\dd v$, and $-\rho\int_0^\infty f'(\rho v)v^z\dd v=\rho^{-z}zM(z)$. This vanishes for $z=\frac12,1,\frac32$. The remainder in \eqref{Nexp} gives $\rho^{3/2-65/42}=\rho^{-1/21}$, or $\rho^{3/2-2}$, since $\int_0^\infty|f'(s)|s^{65/42}ds$ and $\int_0^\infty|f'(s)|s^2ds$ are finite by the definition of a kernel. Values $v\ge v_0$ cost $O(\rho^{-7/2})$.
+\end{proof}
+
+\section{Pairs far from each other}\label{far}
+Let $\chi$ be a smooth function on $N\times N$ with support near the diagonal that is $1$ in a neighbourhood of the diagonal of $K\times K$. We write $y\in J^+(P)$, $x\in J^-(Q)$ for the condition $y,x\in K$, which is the same if $y\le x$. The pairs of $E\cap(K\times K)$ in the support of $1-\chi$ form a compact set. Pairs $y_1\ll x_1$ contribute $O(\rho^{-7/2})$, and pairs with $y_1\not\le x_1$ contribute $0$. Let $(y_1,x_1)\in E\cap(K\times K)$. If $y_1\notin\partial J^+(P)$, the condition $y\in J^+(P)$ is satisfied near $y_1$. If $y_1\in\partial J^+(P)$ and $y_1\ne p$, then by \eqref{rel} it is a condition
+\begin{equation}\label{RP}
+\ell_P(y)\in R_P\quad\text{with a fixed closed set }R_P
+\end{equation}
+in the space of the values of the list, namely $\{\text{some }U_i\ge0\text{ or }t\ge0\}$ or $\{T\ge0\}$. The same holds for $x$ and $Q$. So the boundary of $K$ may itself have a crossing or a cusp at $y_1$ or $x_1$.
+
+\emph{Case 1: $y_1\ne p$, $x_1\ne q$, and a triple $w$ occurs in $\cL$.} By \hT\ all functions of $\ell(y,x)$, $\ell_P(y)$, $\ell_Q(x)$ are part of a coordinate system of $N\times N$. The constraints are of the form $r\in B$, and Lemma~\ref{lim} applies.
+
+\emph{Case 2: $y_1\ne p$, $x_1\ne q$, and no triple occurs.} Any three functions of $\cL$ are independent. This is condition (I) of \cite[Lemma 4]{C2}, which gives $N(v)=\alpha_1v^{1/2}+\alpha_2v+\alpha_3v^{3/2}+o(v^{3/2})$ and so a contribution $o(1)$. If all functions of $\cL$ are independent, Lemma~\ref{lim} gives $O(\rho^{-1/2})$.
+
+\emph{Case 3: $y_1=p$.} Then $x_1\ne q$. For $y$ near $p$, whether in $J^+(p)$ or not, we integrate over $x$ at fixed $y$. Suppose that a triple occurs or that all functions of $\cL$ are independent. By \hT, taken on $T_xN$, and by continuity $\ell(y,\cdot)$ and $\ell_Q$ are part of a coordinate system in the variable $x$ for all $y$ near $p$. Lemma~\ref{lim} at fixed $y$ gives the inner integral uniformly, and we integrate it over $y\in J^+(p)$. Suppose now that no triple occurs and only any three functions are independent. Then \cite[Lemmas 5 and 6]{C2} give $O(1)$ for the inner integral, hence $O(\eta^4)$ for the pairs with $|y-p|<\eta$; the pairs with $|y-p|\ge\frac12\eta$ belong to case 2 and give $o(1)$ for each $\eta$.
+
+\emph{Case 4: $x_1=q$.} This is case 3 with time reversed.
+
+Finitely many of these neighbourhoods cover the compact set. With a partition of unity the terms of order $\rho^{3/14}$ add up to $\frac97c_1M(\frac97)\cdot\frac{J_0}9\,\mu(\cC\cap(K\times K))=\frac{J_0}7c_1M(\frac97)\kappa(K)$. In \eqref{S} this part has the sign $-$. The rest is $o(1)$, and $O(\rho^{-1/21})$ in strict general position, or $O(\rho^{-1/2})$ if in addition there are no cusp pairs.
+
+\section{Pairs close to each other, and the joint}\label{near}
+This part follows \cite[Section 7]{C2}, with two changes: the smoothness of the functions $\Phi_\alpha$, and the calculation at the joint. Let $\chi=\sum\Psi_\alpha$ with smooth functions $\Psi_\alpha(y,x)$ of small support near points $(z_\alpha,z_\alpha)$, $z_\alpha\in K$, of three types: (i) near a point $z_\alpha\in\Sigma$; (ii) away from $\partial J^-(Q)$; (iii) away from $\partial J^+(P)$. In the types (i) and (ii) we write $x=\exp_y\xi$, in type (iii) $y=\exp_x(-\xi)$. By \cite[Section 5]{C2} $V=\frac\pi{24}\tau(\tilde\xi)^4$ exactly, with a change of variables $\tilde\xi=\xi+O(|\xi|^3)$ that is smooth in the polar coordinates of $\xi$. For the types (i) and (ii) let
+\begin{equation}\label{Phi}
+\Phi_\alpha(\xi)=\int\Psi_\alpha(y,\exp_y\xi)\,\one_{J^+(P)}(y)\,\one_{J^-(Q)}(\exp_y\xi)\dd\vol(y),
+\end{equation}
+and correspondingly for type (iii). Suppose that all $\Phi_\alpha$ are smooth in a neighbourhood of $\xi=0$, also with a factor in the integrand that is smooth in $y$ and in the polar coordinates of $\xi$. Then \cite[Lemma 8 and Section 7]{C2}, for admissible kernels with \cite[proof of Lemma 8]{C3}, show that the part of \eqref{S} with the weight $\chi$, together with the term $c_0\rho^{1/2}\vol(K)$, is
+\begin{equation}\label{nearpart}
+\int_K\frac R2\dd\vol-\sum_\alpha\Box\Phi_\alpha(0)+O(\rho^{-1/4}).
+\end{equation}
+In the types (ii) and (iii) only one indicator is present, and it does not depend on $\xi$. So these $\Phi_\alpha$ are smooth. We have to treat type (i) and to show
+\begin{equation}\label{jt}
+-\sum_\alpha\Box\Phi_\alpha(0)=\int_\Sigma\coth\theta\dd A .
+\end{equation}
+
+\emph{Smoothness.} Let $z\in\Sigma$. By \hJ\ the functions $r=\ell_P(y)$ and $r'=\ell_Q(\exp_y\xi)$ are for all small $\xi$ part of a coordinate system $(r,r',s)$ of $y$ near $z$ that depends smoothly on $\xi$. With \eqref{RP} and the corresponding set $R_Q$
+\begin{equation}\label{prod}
+\Phi_\alpha(\xi)=\int\one\{r\in R_P\}\,\one\{r'\in R_Q\}\,F(r,r',s,\xi)\dd r\dd r'\dd s
+\end{equation}
+with a smooth function $F$ of compact support in $(r,r',s)$. The sets do not depend on $\xi$. So $\Phi_\alpha$ is smooth, whatever the shape of $R_P$ and $R_Q$ is.
+
+\emph{Smoothing the indicators.} Let $X_1,\dots,X_B$ be smooth vector fields with compact support on $N$ that span $T_zN$ for every $z$ in a neighbourhood of $K$; finitely many local frames times cutoff functions will do. For $s\in\R^B$ let $\varphi_s$ be the composition of their flows for the times $s_1,\dots,s_B$. At $s=0$ the derivative of $s\mapsto\varphi_s(z)$ is $s\mapsto\sum s_iX_i(z)$. So for $|s|\le s_0$ and $z$ near $K$ the map $s\mapsto\varphi_s(z)$ is a submersion. Let $\beta$ be a smooth probability density on $\{|s|<s_0\}$, and for $0<\eps\le1$
+\[u_\eps(z)=\int\one_{J^+(P)}(\varphi_{\eps s}(z))\beta(s)\dd s,\qquad u'_\eps(z)=\int\one_{J^-(Q)}(\varphi_{\eps s}(z))\beta(s)\dd s .\]
+The image of a smooth density under a submersion is smooth, so $u_\eps,u'_\eps$ are smooth near $K$. They have values in $[0,1]$. For $\eps\to0$ they tend to the indicators at all points outside $\partial J^+(P)$ and $\partial J^-(Q)$, they are equal to them outside shrinking neighbourhoods of these sets, and $\supp u_\eps\cap\supp u'_{\eps'}$ shrinks to $K$ for $\eps,\eps'\to0$.
+
+Let $\Phi_\alpha^{\eps,\eps'}$ be \eqref{Phi} with $u_\eps,u'_{\eps'}$ in place of the indicators. In type (i) it is the average over $(s,s')$ of the integrals \eqref{prod} with $r=\ell_P(\varphi_{\eps s}(y))$ and $r'=\ell_Q(\varphi_{\eps's'}(\exp_y\xi))$, which are again part of a coordinate system that depends smoothly on $(\eps s,\eps's',\xi)$. So $\Phi_\alpha^{\eps,\eps'}\to\Phi_\alpha$ with all derivatives at $\xi=0$. In the types (ii) and (iii) this holds because the indicator converges in $L^1$. For the smooth functions $u_\eps,u'_{\eps'}$ we have $\sum_\alpha\Box\Phi_\alpha^{\eps,\eps'}(0)=\int u_\eps\Box u'_{\eps'}\dd\vol$ \cite[Section 7]{C2}. We integrate by parts, let $\eps'\to0$ and then $\eps\to0$:
+\begin{equation}\label{iter}
+-\sum_\alpha\Box\Phi_\alpha(0)=\lim_{\eps\to0}\Bigl(-\int_{J^-(Q)}\Box u_\eps\dd\vol\Bigr).
+\end{equation}
+
+\emph{The value for $Q=q$.} Let $c_\omega$, $\omega\in S^2$, be the past directed null geodesics from $q$, affinely parametrised, with $c_\omega(0)=q$ and $c_\omega'(0)$ in a smooth section of the null cone. Let $s_c(\omega)=\sup\{s:c_\omega(s)\in\partial J^-(q)\}$. For $0<s<s_c(\omega)$ the point $c_\omega(s)$ lies on only one null geodesic from $q$ and is not conjugate to $q$. So these points form a smooth null hypersurface $\mathcal B\subset\partial J^-(q)$ with the coordinates $(\omega,s)$. Let $A(\omega,s)\dd\omega$ be the area element of its sections. $A$ is the absolute value of a determinant of Jacobi fields, which is smooth in $(\omega,s)$ also at $s=0$ and beyond $s_c$. So $A$ and $\partial_sA$ are bounded on compact sets of $(\omega,s)$, also up to $s=s_c$. $A$ is positive on $\mathcal B$, and $A=0$ for $s=0$ and at cut points that are conjugate to $q$. The set $\partial J^-(q)\setminus\mathcal B$ consists of $q$ and of the image of the graph of the measurable function $s_c$, so it has measure zero in the Lipschitz hypersurface $\partial J^-(q)$. For every function $u$ that is smooth near the compact set $J^-(q)\cap\supp u$
+\begin{equation}\label{gauss}
+-\int_{J^-(q)}\Box u\dd\vol=-\int_{S^2}d\omega\int_0^{s_c(\omega)}\partial_s\bigl[u(c_\omega(s))\bigr]\,A(\omega,s)\dd s .
+\end{equation}
+This is Gauss' theorem. Near a point of $\mathcal B$ let $J^-(q)=\{T\ge0\}$ with $dT\ne0$. The left side is $\int\ip{\nabla u}{\nabla T}\delta(T)\dd\vol$. On $\mathcal B$ the vector $\nabla T$ is null, future directed and tangent to the generators, and in the coordinates $(\omega,s,T)$ we have $g_{ss}=g_{s\omega}=0$. So $\nabla T=g_{sT}^{-1}\partial_s$ with $g_{sT}<0$, and $|g|^{1/2}\dd\omega=|g_{sT}|A\dd\omega$. In Minkowski space $A=s^2$, and \eqref{gauss} is elementary.
+
+We integrate by parts in $s$. The inner integral with its sign is
+\begin{equation}\label{bp}
+-A(\omega,s_c)\,u(c_\omega(s_c))+\int_0^{s_c}u(c_\omega(s))\,\partial_sA\dd s,
+\end{equation}
+where the term at $s_c$ is absent if $c_\omega$ leaves $\supp u$ before. Now take $u=u_\eps$ and let $s_P(\omega)=\sup\{s:c_\omega(s)\in J^+(P)\}$. Since $J^+(P)$ is closed and contains the future of each of its points, $c_\omega(s)\in J^+(P)$ if and only if $s\le s_P$. We show below:
+\begin{itemize}\itemsep0pt
+\item[(N)] for almost all $(\omega,s)$ with $s<s_c(\omega)$ the point $c_\omega(s)$ is not in $\partial J^+(P)$, and for almost all $\omega$ with $A(\omega,s_c)\ne0$ the cut point $c_\omega(s_c)$ is not in $\partial J^+(P)$.
+\end{itemize}
+By dominated convergence \eqref{bp} tends to $-A(\omega,s_c)\one\{s_c<s_P\}+A(\omega,\min(s_c,s_P))$, and \eqref{iter} is
+\begin{equation}\label{area}
+\int_{\{s_P<s_c\}}A(\omega,s_P(\omega))\dd\omega=\area(\Sigma).
+\end{equation}
+So a ray that leaves $\partial J^-(q)$ inside $J^+(P)$ gives nothing, and a ray that crosses $\partial J^+(P)$ before gives the area it carries there, whatever the shape of $\partial J^+(P)$ is at this point. The last equality in \eqref{area} holds for two reasons. If a ray meets the achronal set $\partial J^+(P)$ at two parameters, it lies in this set between them. By (N) this happens before $s_c$ only for a null set of $\omega$, so almost every ray meets $\partial J^+(P)$ before $s_c$ at most at $s=s_P$. And the metric induced on $\mathcal B$ is degenerate along the rays, so that $A(\omega,s)\dd\omega$ is the area element of every surface in $\mathcal B$ that is transversal to them; $\Sigma\setminus\mathcal B$ has area zero, as we show now.
+
+\emph{Null sets.} Near $z\in\Sigma$ we have the coordinates $(r,r',s)$ with $\xi=0$, and $\partial J^+(P)\subset\{r\in\partial R_P\}$, $\partial J^-(q)\subset\{r'\in\partial R_Q\}$. The function $\min_\theta(\theta^4+a\theta^2+b\theta)$ is locally Lipschitz in $(a,b)$. So $\partial R_P$ and $\partial R_Q$ are contained in finite unions of graphs $\{U_i=0\}$, $\{T=0\}$ and $\{t=0\}$ of Lipschitz functions. Hence $\Sigma$ has finite area near $z$, and the closed subset where two of the functions $U_i,t$ of one of the lists vanish, or where $t=b=0$ and $a\le0$ for one of them, has finite one-dimensional measure. (For $t=b=0$, $a<0$ two sheets cross near a cusp and $t$ is not smooth. At all other points near $\{t=0\}$ it is smooth.) Outside of it $\Sigma$ is a smooth surface $\{T_1=T_2=0\}$ with independent causal covectors $dT_1$, $dT_2$, so it is spacelike and, if $Q=q$, transversal to the rays, as $\ip{\nabla T_1}{\nabla T_2}\ne0$. The three-dimensional measure of $\Sigma$ is zero, which is the statement on $(\omega,s)$ in (N). For the cut points let $A(\omega,s_c)\ne0$ and $z=c_\omega(s_c)\in\Sigma$. Then $z$ is not conjugate to $q$ along $c_\omega$, so it lies on a second null geodesic to $q$, and it belongs to the exceptional subset just described, for the list $\ell_Q$. The set of these $z$ has finite one-dimensional measure near each point. The direction $\omega$ is a smooth function of $z$ near $c_\omega(s_c)$, because the exponential map is a local diffeomorphism there. So the set of these $\omega$ has measure zero in $S^2$.
+
+This proves \eqref{jt} for $Q=q$. The case $P=p$ with a hypersurface $Q$ follows by time reversal. If $P$ and $Q$ are both hypersurfaces, $\Sigma$ has no corners, and \eqref{jt} is proved in \cite[Section 7]{C2}.
+
+\emph{Proof of Theorem~\ref{gen}.} Add Section~\ref{far} and \eqref{nearpart}, \eqref{jt}.\hfill$\square$
+
+\emph{Proof of Theorem~\ref{joints}.} We check \hT. The differentials are $(n_i,n_i')$ for the $U_i$, with null $n_i$ that are pairwise not proportional, and the same for the $n_i'$; $(t_b,0)$ for the functions of $\ell_P(y)$; and $(0,t_c')$ for those of $\ell_Q(x)$. Three pairwise non-proportional null covectors are independent \cite[Lemma 3]{C2}. Let $y\ne p$, $x\ne q$. In all combinations of three differentials except $(n_i,n_i'),(t_b,0),(0,t_c')$ the $x$-parts or the $y$-parts alone show the independence. In a relation of these three, $n_i$ is a multiple of $t_b$ and $n_i'$ of $t_c'$. So both are null, $P=p$, $Q=q$, and the null geodesic from $y$ to $x$ continues to $p$ and to $q$, which is excluded. If $y=p$, the lists are $\ell(p,x)$ and $\ell_Q(x)$, and \hT\ is \hJ\ at $x$ if $x\in\partial J^-(Q)$, and \cite[Lemma 3]{C2} otherwise; the case $x=q$ is the same. So Theorem~\ref{gen} applies, with $\kappa(K)=0$. In strict general position the errors are $O(\rho^{-1/2})$ in Section~\ref{far} and $O(\rho^{-1/4})$ in \eqref{nearpart}.\hfill$\square$
+
+\section{Proof of Theorem \ref{main}}\label{proof}
+\emph{Step 1, localisation.} The geodesic $\gamma$ contains no conjugate pair other than $(y_0,x_0)$, since any other one would give $y_0\ll x_0$. We claim: if $O_1,O_2$ are small and $(p,q)\in\Omega$, each pair in $E\cap(K\times K)$ either has exactly one null geodesic and is regular, or lies in a small neighbourhood $\mathcal O$ of $(y_0,x_0)$ in which Lemma~\ref{both} holds and all causal curves from $y$ to $x$ stay in the tube of $\gamma$. Otherwise there are $(p_n,q_n)\to(y_0,x_0)$ and pairs $(y_n,x_n)\in E\cap(K_n\times K_n)$ outside $\mathcal O$ that are conjugate or joined by two null geodesics. By global hyperbolicity a subsequence converges to $(y,x)$ with $y_0\le y\le x\le x_0$, so $y,x\in\gamma$. Short pairs are regular with one null geodesic, so $y\ne x$. The segment of $\gamma$ is the only causal curve from $y$ to $x$, so two different geodesics from $y_n$ to $x_n$ converge to the same one. Hence $x$ is conjugate to $y$ along $\gamma$ in both cases, and $(y,x)=(y_0,x_0)$, a contradiction.
+
+For a pair of $E$ in $\mathcal O$ the maximum of $D$ is $0$. The polynomial $\theta^4+a\theta^2+b\theta$ has one or two global minima, and they are non-degenerate unless $a=b=0$ (proof of Lemma~\ref{both}(c)). So the list is $(U)$, $(U_1,U_2)$ or $w$, and \hC\ holds. In all three cases the differentials with respect to $y$ are independent, and so are those with respect to $x$: for $(U_1,U_2)$ they are null and not proportional \cite[Lemma 2]{C2}, for $w$ this is Lemma~\ref{both}(b).
+
+\emph{Step 2, almost all $(p,q)$.} Consider $\varpi=(p,y,x,q)\in N^4$ with $(p,y),(y,x),(x,q)\in E$, each of one of the three types of step 1. Near $\varpi$ let
+\[F(p,y,x,q)=\bigl(\ell(p,y),\ \ell(y,x),\ \ell(x,q)\bigr).\]
+$dF$ is onto: we solve for the second block with $dy$ (step 1), then for the other two blocks with $dp$ and $dq$, on which the second does not depend. So $F^{-1}(0)$ is a manifold near $\varpi$. It contains all $\varpi'$ near $\varpi$ with the same three types: for the type $w$ by Lemma~\ref{both}(c), for the type $(U_1,U_2)$ because two geodesics from $y'$ to $x'$ near those of $\varpi$ belong to the same tubes. At such $\varpi'$ the lists of $\varpi$ and of $\varpi'$ have differentials with the same span. By Sard's theorem almost every $(p,q)$ is a regular value of the projection $F^{-1}(0)\to N\times N$, $\varpi'\mapsto(p,q)$. For such $(p,q)$ the derivative of $F$ in the variables $(y,x)$ alone is onto at all points of $F^{-1}(0)$ over $(p,q)$: given a value $c$ choose $(dp,dy,dx,dq)$ with $dF=c$ and subtract a tangent vector of $F^{-1}(0)$ with the same $(dp,dq)$. For each of the finitely many combinations of types countably many such neighbourhoods suffice. The same argument with $F=(\ell(p,z),\ell(z,q))$ on $N^3$ gives \hJ\ for almost all $(p,q)$.
+
+So for almost all $(p,q)\in\Omega$ \hJ\ holds, and $\cL$ is independent at all $(y,x)\in E\cap(K\times K)$ with $y\in\partial J^+(p)\setminus\{p\}$ and $x\in\partial J^-(q)\setminus\{q\}$. The other cases of \hT\ follow. If $y\notin\partial J^+(p)$, then $\cL$ consists of $\ell(y,x)$ and possibly $\ell_Q(x)$; a relation has vanishing $y$-part, so $\ell(y,x)$ does not enter, by step 1. The same holds with time reversed. If $y=p$, then $\cL$ is $\ell(p,x)$, with $\ell_Q(x)$ if $x\in\Sigma$, and we use step 1 or \hJ. So $K$ is in strict general position. Let $Z$ be the set of $(p,q)\in\Omega$ for which it is not. $Z$ is a null set and does not depend on $f$. Theorem~\ref{gen} gives \eqref{law}, as $\coth\theta=1$.
+
+\emph{Step 3, positivity.} If $p\ll y_0$ and $x_0\ll q$, a neighbourhood of $(y_0,x_0)$ in $\{w=0\}$ lies in $E\cap(K\times K)$, and $\mu$ has a positive density there. So $\kappa(K)>0$.
+
+\emph{Step 4, $Z$ is closed in $\Omega$, and other metrics.} Let $(p_n,q_n)\in Z$ converge to $(p,q)\in\Omega$. We show $(p,q)\in Z$. Suppose that \hT\ fails for infinitely many $n$, at pairs $(y_n,x_n)$. There are $v_{1,n}+v_{2,n}+v_{3,n}=0$ with $v_{1,n}=(\alpha_n,0)$, $v_{2,n}=(\beta_n,\beta_n')$, $v_{3,n}=(0,\gamma_n')$ in the spans of the differentials of $\ell(p_n,\cdot)$ at $y_n$, of $\ell$ at $(y_n,x_n)$ and of $\ell(\cdot,q_n)$ at $x_n$, and with $\max_i|v_{i,n}|=1$; we put $v_{i,n}=0$ if a list is absent. (Not all $v_{i,n}$ vanish, since each single list is independent by step 1.) We may assume $(y_n,x_n)\to(y,x)$ and $v_{i,n}\to v_i$. Then $y,x\in K$, $\sum v_i=0$ and $\max|v_i|=1$.
+
+Lists behave well in the limit: if pairs of $E$ converge to a pair of $E$, the limits of vectors in the spans of the lists lie in the span of the list of the limit pair. This is clear if the types agree. Near a cusp pair each $U_j$ belongs to a minimum $\theta_j$ of the polynomial and has the sign of $\tau-(\theta_j^4+a\theta_j^2+b\theta_j)$. So on $\{U_j=0\}$ its differential is a multiple of $d\tau-\theta_j^2da-\theta_jdb$, which lies in the span of $d\tau,da,db$ at this point, and these three stay independent.
+
+(a) Let $y\ne p$, $x\ne q$, $y\ne x$. If $v_1\ne0$, then $y\in\partial J^+(p)$, because the relation $\le$ is closed and $\ll$ is open; similarly for $v_3$. So $\sum v_i=0$ is a relation in $\cL$ at $(y,x)$, and $(p,q)\in Z$. (b) Let $y=p\ne x$. The $x$-part of the relation is $\beta'+\gamma'=0$ with $\beta'$ in the span of $d_x\ell(p,x)$ and $\gamma'$ in that of $\ell_Q(x)$. If $(p,q)\notin Z$, \hJ\ or step 1 gives $\beta'=\gamma'=0$. As the $x$-differentials of a list are independent, the coefficients of $v_{2,n}$ tend to $0$. So $\beta=0$, then $\alpha=0$, against $\max|v_i|=1$. The case $x=q\ne y$ is the same. (c) Let $y=x=z$. Then $\ell(y_n,x_n)$ is one function $U$ with $U^2=V$, and since $V=\frac\pi{24}\tau^4(1+\dots)$ for short pairs, its differential, normalised, tends to a multiple of $(-\nu,\nu)$ with a null covector $\nu\ne0$. So $\alpha-c\nu=0$ and $c\nu+\gamma'=0$, hence $\alpha+\gamma'=0$, with $\alpha$ in the span of $\ell_P(z)$ or, if $z=p$, with $\gamma'=0$; similarly for $z=q$. If $(p,q)\notin Z$, \hJ\ gives $\alpha=\gamma'=0$ and $c=0$, again a contradiction. If \hJ\ fails at $z_n\in\Sigma_n$, then $z_n\to z\in\Sigma$, $z\ne p,q$, and the limit is a relation that violates \hJ\ at $z$.
+
+\emph{Metrics.} Let $(p,q)\in\Omega\setminus Z$. In a suitable neighbourhood $\mathcal W$ of $g$ in the fine $C^0$ topology the cones of all metrics lie inside those of one globally hyperbolic metric with slightly wider cones. So all metrics in $\mathcal W$ are globally hyperbolic, and their sets $J^+(p)\cap J^-(q)$ stay in one compact set $L$. We show that $K$ is in strict general position for all metrics in $\mathcal W$ that are close enough to $g$ in $C^\infty$ near $L$. These metrics form a neighbourhood of $g$ in the fine $C^\infty$ topology. Otherwise there are $g_n\in\mathcal W$ without this property that tend to $g$ in $C^\infty$ near $L$. (Closeness on a compact set alone would not suffice: causal curves could leave it and come back.) There the normal form, the functions $U_i$ and the spans depend continuously on the metric with finitely many derivatives \cite[Theorem 3]{C2}, \cite[after Lemma 9]{C3}. A sequence of pairs that violates step 1 for $g_n$ and $(p,q)$ would converge to a pair for $g$ that is conjugate or has two null geodesics, and near it the normal form holds for $g_n$. So step 1 holds for $g_n$, and the argument of step 4 with $g_n$ in place of $(p_n,q_n)$ shows that $K$ is in strict general position for $g_n$ and large $n$, a contradiction.\hfill$\square$
+
+\section{Proof of the corollaries, and uniformity in $x$}\label{cor}
+\emph{Corollary~\ref{ker}.} $J_0>0$ is proved in \cite[Section 5]{C1} with the help of a computer. For four layers $c_1M(\frac97)=0.094$. If the flat operator has no solution $e^{\gamma t}$, $\gamma>0$, then $c_1M(z)>0$ for $1<z<\frac32$ \cite[Theorem 1(a)]{C3}. Part (b) is \eqref{law}.\hfill$\square$
+
+\emph{Corollary~\ref{vac}.} By \cite[Lemma 2]{C1} there are in this spacetime points $y_0=(u_p,0,0)$ and $x_0=(1,0,0)$ joined by a segment of the axis, which is the only causal curve between them, and on a section $D=-(k_1z_1^4+k_2z_2^2+\text{higher terms})$ with $k_1,k_2>0$. So the singularity is of type $A_3$. The Ricci tensor vanishes for $|z|<\frac12$, and small intervals around the segment stay there. Apply Theorem~\ref{main} and Corollary~\ref{ker}(a) with $p\ll y_0$, $x_0\ll q$. The right side of \eqref{conj} is $\area(\Sigma)$.\hfill$\square$
+
+The same tools give a statement on the operator $B^f_\rho\phi(x)=c_0\rho^{1/2}\phi(x)+c_1\rho^{3/2}\int_{J^-(x)}\phi f(\rho V(\cdot,x))\dd\vol$, for which the law at cusps at a fixed point $x$ is \cite[Theorem 2]{C3}.
+\begin{proposition}\label{unif}
+Let $X\subset N$ be compact, $\phi\in C_c^\infty(N)$, and suppose that for every $x\in X$ all points of $\partial J^-(x)\cap\supp\phi$ other than $x$ are regular or simple cusps in the sense of \cite{C3}. Let $f$ be admissible. There is a constant $C$ with
+\begin{equation}\label{uni}
+\Bigl|B^f_\rho\phi(x)-\rho^{3/14}\,\frac{J_0}7c_1M(\tfrac97)\int_{C_x}\phi\dd\mu_x\Bigr|\le C\qquad\text{for all }x\in X,\ \rho\ge1 .
+\end{equation}
+For $\psi\in L^1(X)$ and $\rho\to\infty$ therefore
+\[\int_X\psi B^f_\rho\phi\dd\vol=\rho^{3/14}\,\frac{J_0}7c_1M(\tfrac97)\int_X\psi(x)\int_{C_x}\phi\dd\mu_x\dd\vol(x)+\int_X\psi\,(\Box-\tfrac12R)\phi\dd\vol+o(1).\]
+\end{proposition}
+\begin{proof}
+The set of pairs $(y,x)$, $x\in X$, $y\in\partial J^-(x)\cap\supp\phi$, is compact. Near the diagonal the contribution is $(\Box-\frac12R)(\chi\phi)(x)+O(\rho^{-1/4})$ with a constant that depends on finitely many derivatives \cite[Lemma 8]{C2}. Near a regular pair any three $y$-differentials of the $U_i$ are independent, and \cite[Lemmas 5 and 6]{C2} with $x$ and $y$ exchanged give $O(1)$, uniformly in $x$. Near a simple cusp there is at most one more geodesic, and the $y$-differentials of $\tau,a,b$ and of its function $U$ are independent. So Lemma~\ref{lim} applies at fixed $x$, uniformly. Pairs $y_1\ll x_1$ give $O(\rho^{-7/2})$. This proves \eqref{uni}. For each $x$ the difference in \eqref{uni} tends to $(\Box-\frac12R)\phi(x)$ \cite[Theorem 2]{C3}, and dominated convergence gives the rest.
+\end{proof}
+So if $M(\frac97)=0$, then $B^f_\rho\phi\to(\Box-\frac12R)\phi$ in the sense of distributions in $x$ where the hypothesis holds; and for a stable kernel averages over $x$ with $\psi,\phi\ge0$ diverge if they meet the cusps (computer-assisted: the sign of $J_0$).
+
+\section{Remarks, with their status}\label{remarks}
+\begin{remark}[symmetric positions; the failure of \hJ\ is proved, the rest is by hand]\label{sym}
+Let $N=\R\times S^1\times\R^2$ be flat, with a circle of length $l$, and let $q$ lie above $p$ at the height $h>l$, at the same point of $S^1$ and of $\R^2$. The cut loci of both cones are on the opposite side of the circle. The joint is at half height. At its points on the cut loci $\ell_p$ consists of two functions with differentials proportional to $(-1,\pm\alpha,\beta)$ and $\ell_q$ of two with $(1,\pm\alpha,\beta)$, $\alpha=l/h$. These are four covectors in a space of dimension three. So \hJ\ fails. By hand we expect that \eqref{conj} still holds there, because any three of the four are independent; this is not proved here. If $q$ is moved a little along $S^1$, the two cut loci separate, and \hJ\ holds for almost all such $q$. The hypothesis cannot simply be dropped: if a spacelike face $P$ contains an open piece of the crease of $\partial J^-(q)$, three differentials are dependent, and the area of this piece counts twice. For metrics $\Omega^2\eta$ this is in \cite{K} (\texttt{null-tangency-matching.md}, \texttt{null-floor-level-matching.md}).
+\end{remark}
+\begin{remark}[butterfly points; by hand, not proved]\label{butterfly}
+The next minimum after $\theta^4$ is $\theta^6$ (type $A_5$). Such pairs have codimension five in $N\times N$, so in large regions they occur for $x$ on hypersurfaces, also after small changes of the metric. The five parameters have the total weight $20$ and the volume has the weight $10$. This gives a term $v^2$, beyond $v^{3/2}$, and the density of $\mu$ is integrable there, since $20-\frac97\cdot10>0$. So we expect \eqref{genlaw} also with such pairs. What is missing are \cite[Lemmas 10 and 11]{C3} uniformly near a butterfly point.
+\end{remark}
+\section{Programs}
+No theorem depends on the two programs in the folder \texttt{programs}; that $J_0>0$ depends on \texttt{certJ.py} of \cite{C1}. \texttt{exact.py} checks in rational arithmetic the zeros of $M$ for four and five layers, the exponents and units, the ranks in Lemma~\ref{both}(b) for a thin lens, \hJ\ in the example of Section~\ref{regions}, and its failure in Remark~\ref{sym}. \texttt{corner.py} calculates in floating point the mean action for two past cones of height $1$ with tips at the distance $1$ above the face $\{t=0\}$ in flat space. This region has two end points $q$, so the theorems do not cover it. It was calculated before in \cite{K}. At $\rho=10^8$ the values for the union, the intersection and one cone are $18.839$, $6.273$, $12.556$; the areas of the joints are $18.850$, $6.283$, $12.566$. This tests the part from close pairs at a joint with a corner. It does not test the folding of light cones between $y$ and $x$, and it does not test \eqref{law}. Each program has a control that must give the opposite answer.
+
+\section{Search for earlier work}\label{search}
+The search was made on 24 December 2026 and has gaps, which are named below. \emph{Searched:} on INSPIRE the lists of papers that cite \cite{BD,ASS,BDJS,D,MW,MW2,DLL,BBD,Be} and the paper of Dowker and Glaser on other dimensions (182 records, by titles and words); the gr-qc listing of 24 December; DataCite, which covers Zenodo and OSF (12 queries, 128 records); on GitHub all branches, pull requests and issues of \cite{K} by title, and a repository search. \emph{Read:} in \cite{K} the note on the slab, the opening statements of the notes on null boundaries and parts of the proofs; for the older literature see \cite{C1,C2,C3}. \emph{Not checked by us:} the proofs in \cite{K}. \emph{Known to us only from the abstract:} \cite{He,Ma,Ya}. \emph{Not searched:} INSPIRE by words in titles, two further lists of citing papers there, OpenAlex, Semantic Scholar, MathOverflow, HAL, ResearchGate, and the search pages of Zenodo and hexagonmath.org. \cite{K} lists the general curved case and joints of two null boundaries in general metrics as open. In what we have seen we did not find Theorem~\ref{main} or Proposition~\ref{unif}. The geometry behind Lemma~\ref{both} is classical, see \cite{AGV,FS,HKP,Lo,EN}, and for horizons \cite{GR}. In dimension two an anonymous record \cite{An} treats faces with kinks and finds a growth of the mean action at tangential joints, which is another mechanism. This is not a claim of priority. If you know earlier work, please write to the author, and it will be credited.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\footnotesize\itemsep0pt\parskip0pt
+\bibitem{An} Anonymous, What the causal set action measures at a spacetime boundary, Zenodo, 2 December 2026, doi:10.5281/zenodo.24749934.
+\bibitem{AGV} V.~I.~Arnold, S.~M.~Gusein-Zade, A.~N.~Varchenko, Singularities of Differentiable Maps, Volume I, Birkh\"auser, 1985.
+\bibitem{ASS} S.~Aslanbeigi, M.~Saravani, R.~D.~Sorkin, Generalized causal set d'Alembertians, JHEP 06 (2014) 024, arXiv:1403.1622.
+\bibitem{Be} A.~Belenchia, Universal behaviour of generalized causal set d'Alembertians in curved spacetime, Class.\ Quantum Grav.\ 33 (2016) 135011, arXiv:1510.04665.
+\bibitem{BBD} A.~Belenchia, D.~M.~T.~Benincasa, F.~Dowker, The continuum limit of a 4-dimensional causal set scalar d'Alembertian, Class.\ Quantum Grav.\ 33 (2016) 245018, arXiv:1510.04656.
+\bibitem{Bth} D.~M.~T.~Benincasa, The action of a causal set, PhD thesis, Imperial College London, 2013.
+\bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{BLMS} L.~Bombelli, J.~Lee, D.~Meyer, R.~D.~Sorkin, Space-time as a causal set, Phys.\ Rev.\ Lett.\ 59 (1987) 521--524.
+\bibitem{BDJS} M.~Buck, F.~Dowker, I.~Jubb, S.~Surya, Boundary terms for causal sets, Class.\ Quantum Grav.\ 32 (2015) 205004, arXiv:1502.05388.
+\bibitem{C1} A.~Canli, Light-cone cusps and the continuum limit of the causal set d'Alembertian in four dimensions, preprint, version 1.2, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-caustics}.
+\bibitem{C2} A.~Canli, The continuum limit of the four-dimensional causal set action in regions without null conjugate points, preprint, version 1.3, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-continuum-limit}.
+\bibitem{C3} A.~Canli, Volume-kernel causal set d'Alembertians at light-cone cusps: stability in flat space or a continuum limit, not both, preprint, version 1.0, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-stability-at-cusps}.
+\bibitem{D} F.~Dowker, Boundary contributions in the causal set action, Class.\ Quantum Grav.\ 38 (2021) 075018, arXiv:2007.13206.
+\bibitem{DLL} F.~Dowker, R.~Liu, D.~Lloyd-Jones, Timelike boundary and corner terms in the causal set action, Class.\ Quantum Grav.\ 42 (2025) 205006, arXiv:2501.00139.
+\bibitem{EN} J.~Ehlers, E.~T.~Newman, The theory of caustics and wavefront singularities with physical applications, J.\ Math.\ Phys.\ 41 (2000) 3344, arXiv:gr-qc/9906065.
+\bibitem{FS} H.~Friedrich, J.~M.~Stewart, Characteristic initial data and wavefront singularities in general relativity, Proc.\ R.\ Soc.\ Lond.\ A 385 (1983) 345.
+\bibitem{GR} M.~Gadioux, H.~S.~Reall, Creases, corners and caustics: properties of non-smooth structures on black hole horizons, arXiv:2303.15512.
+\bibitem{HKP} W.~Hasse, M.~Kriele, V.~Perlick, Caustics of wavefronts in general relativity, Class.\ Quantum Grav.\ 13 (1996) 1161.
+\bibitem{He} Z.~He, Causal-action boundary traces on null and achronal cuts, version 1.0, Zenodo, 10 December 2026, DOI 10.5281/zenodo.25036622 (removed from Zenodo on 18 December 2026; metadata at DataCite).
+\bibitem{K} E.~Kalviainen (author of the commits), q5m-ai/causal-sets, public repository, 2026, \texttt{github.com/q5m-ai/causal-sets}. Pull requests 164, 168, 170, 179 and 184; the notes named in the text are in the folder \texttt{notes} of the branch \texttt{issue-156-general-null-accounting} (last commit fd1514a, 19 October 2026). The repository says that its written results are neither Lean proofs nor independently accepted.
+\bibitem{Ka} S.~Kaneko, Renewal structure and critical dimension of causal set d'Alembertians, Zenodo, 2026, doi:10.5281/zenodo.23091783.
+\bibitem{Kh2} A.~M.~Khedayr, Every causal-set d'Alembertian with two extra layers is unstable in six to eleven dimensions: a computer-assisted proof, and a graph-built operator that is stable in four dimensions but not in five, Zenodo, 24 December 2026, doi:10.5281/zenodo.25580591.
+\bibitem{Lo} R.~J.~Low, Stable singularities of wave-fronts in general relativity, J.\ Math.\ Phys.\ 39 (1998) 3332.
+\bibitem{Ma} N.~Ma, All-dimension causal-diamond Benincasa--Dowker Mellin-residue theory, Zenodo, 13 December 2026, doi:10.5281/zenodo.25144326.
+\bibitem{MW} L.~Machet, J.~Wang, On the continuum limit of Benincasa--Dowker--Glaser causal set action, Class.\ Quantum Grav.\ 38 (2021) 015010, arXiv:2007.13192.
+\bibitem{MW2} L.~Machet, J.~Wang, On the horizon entropy of a causal set, Class.\ Quantum Grav.\ 38 (2021) 085004, arXiv:2012.06212.
+\bibitem{U} Y.~Umemoto, Why two dimensions are special for causal-set d'Alembertians: spectral functions and stability of the generalised operators, Zenodo, 2 December 2026, doi:10.5281/zenodo.24748879, version 2: doi:10.5281/zenodo.24782221.
+\bibitem{U3} Y.~Umemoto, The spin-2 ghost of causal-set actions: an operator formula, a universal Mellin zero, and a shape-sensitive mean action that avoids it, Zenodo, 4 December 2026, doi:10.5281/zenodo.24782332.
+\bibitem{Ya} S.~Yan, Unconditional variance bounds and quantitative central limit theorems for the 4D smeared Benincasa--Dowker--Glaser action, Zenodo, 22 December 2026, doi:10.5281/zenodo.25523945.
+\end{thebibliography}
+\end{document}
