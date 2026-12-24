@@ -1,4 +1,4 @@
-"""Exact checks (rational arithmetic) for the paper 'The mean causal set action of regions whose light cones have cusps'.
+"""Exact checks (rational arithmetic) for the parts of the paper that were in version 1 (Sections 1 to 8, Remarks 1 and 2).
 Usage: python3 exact.py          all identities must hold
        python3 exact.py wrong    control: one coefficient of the five-layer kernel is changed and beta = 0 is put at the joint;
                                  the checks that belong to them must fail
