@@ -10,7 +10,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -20,8 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install numpy
-        run: python3 -m pip install numpy==2.5.4
+      - name: Install numpy and scipy
+        run: python3 -m pip install numpy==2.5.4 scipy
       - name: Exact numbers, rational arithmetic
         run: |
           ./run_and_check.sh "RESULT exact all identities hold" python3 exact.py
@@ -34,3 +34,27 @@ jobs:
       - name: Joint with a corner, control with a changed layer coefficient
         run: |
           ./run_and_check.sh "RESULT corner control: the values run away, as they must" python3 corner.py wrong
+      - name: Table of the types and the example with two lenses, rational arithmetic
+        run: |
+          ./run_and_check.sh "RESULT strata all identities hold" python3 strata.py
+      - name: Table of the types, control with parameters that are not moved
+        run: |
+          ./run_and_check.sh "RESULT strata control: the changed identities fail, as they must" python3 strata.py wrong
+      - name: Ranks at the zeros near a pair of type X_9, floating point
+        run: |
+          ./run_and_check.sh "RESULT links all conditions are independent" python3 links.py
+      - name: Ranks, control with polynomials of lower degree
+        run: |
+          ./run_and_check.sh "RESULT links control: the rank is too small, as it must be" python3 links.py wrong
+      - name: Model near a pair of type A_5, floating point
+        run: |
+          ./run_and_check.sh "RESULT butterfly the model agrees with the constant, and there is no cusp term for five layers" python3 butterfly.py
+      - name: Model, control with a changed layer coefficient
+        run: |
+          ./run_and_check.sh "RESULT butterfly control: the values run away, as they must" python3 butterfly.py wrong
+      - name: Slabs in the Einstein static universe, floating point
+        run: |
+          ./run_and_check.sh "RESULT einstein the mean action approaches the value without a cusp term, also with antipodal pairs" python3 einstein.py
+      - name: Slabs in the Einstein static universe, control with a changed layer coefficient
+        run: |
+          ./run_and_check.sh "RESULT einstein control: the values run away, as they must" python3 einstein.py wrong

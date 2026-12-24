@@ -1,22 +1,23 @@
 cff-version: 1.2.0
 message: "If you use these results or the programs, please cite them as below."
-title: "The mean causal set action of regions whose light cones have cusps"
+title: "The mean causal set action in generic four-dimensional spacetimes, and light cones with cusps"
 authors:
   - family-names: Canli
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
-abstract: "The mean four-dimensional causal set action of small causal intervals around a null geodesic segment whose two ends are conjugate along it (simple cusp) is -rho^(3/14) times an explicit number plus the conjectured limit, for almost all positions of the end points of the interval, in every globally hyperbolic spacetime with such a segment. The number is positive if both conjugate points are inside the interval. Exponent and sign were found before for one explicit slab (github.com/q5m-ai/causal-sets, pull request 164). Joints with corners in general metrics; the flat and conformally flat cases were treated before in the same repository and by Z. He (DOI 10.5281/zenodo.25036622, record removed from Zenodo). The sign of one constant is computer-assisted. Mean only."
-date-released: 2026-12-24
-version: "1.0"
+abstract: "For a residual set of globally hyperbolic metrics on a four-manifold and almost all p << q the mean four-dimensional causal set action of the causal interval between p and q is -rho^(3/14) times an explicit number, plus the conjectured limit, plus o(1). For four layers the number is positive if the interval contains two points y <= x, not y << x, that are conjugate along a null geodesic, and zero if not. Exponent and sign were found before for one explicit slab (github.com/q5m-ai/causal-sets, pull request 164). Boundary pairs of a generic metric have only the singularities A_1, A_3, A_5, A_7, X_9. Generic means generic among all metrics; for special metrics the statement on conjugate pairs can fail. Includes the results of version 1 on small intervals around a simple cusp and on joints with corners. Proofs by hand, not peer reviewed. The sign of one constant is computer-assisted. Mean only."
+date-released: 2026-12-25
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-causal-set-action-at-cusps"
 preferred-citation:
   type: article
-  title: "The mean causal set action of regions whose light cones have cusps"
+  title: "The mean causal set action in generic four-dimensional spacetimes, and light cones with cusps"
   authors:
     - family-names: Canli
       given-names: Arhan
       affiliation: Quantavane
   year: 2026
+  version: "2.0"
   url: "https://github.com/arhancanli/quantavane-causal-set-action-at-cusps"
